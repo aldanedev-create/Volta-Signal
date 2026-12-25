@@ -1,0 +1,86 @@
+:root {
+  --vs-bg: #111827;
+  --vs-surface: #1f2937;
+  --vs-border: #374151;
+  --vs-text: #f3f4f6;
+  --vs-muted: #9ca3af;
+  --vs-rise: #22c55e;
+  --vs-fall: #ef4444;
+  --vs-warn: #f59e0b;
+  --vs-selected: rgba(96, 165, 250, 0.12);
+}
+
+[x-cloak] { display: none !important; }
+
+body {
+  background: var(--vs-bg);
+  color: var(--vs-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.vs-header {
+  border-bottom: 1px solid var(--vs-border);
+  padding-bottom: 1rem;
+}
+
+.vs-card {
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-border);
+  color: var(--vs-text);
+}
+
+.vs-card .card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--vs-border);
+  color: var(--vs-text);
+}
+
+.vs-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vs-muted);
+}
+
+.vs-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.vs-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.vs-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--vs-text);
+  --bs-table-border-color: var(--vs-border);
+}
+
+.vs-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.vs-row-selected {
+  background: var(--vs-selected) !important;
+}
+
+.vs-chart {
+  height: 300px;
+  width: 100%;
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-border);
+  border-radius: 0.375rem;
+  overflow: hidden;
+}
+
+.vs-chart:empty::before {
+  content: "Chart loading\u2026";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--vs-muted);
+  font-size: 0.875rem;
+}
