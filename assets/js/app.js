@@ -68,6 +68,9 @@ const deliveryClasses = {
 Alpine.data("voltaApp", () => {
   const state = Alpine.reactive(createAppState());
   state.signalHistory = loadHistory();
+  if (config.telegramEnabled && config.notificationEndpoint) {
+    state.telegram = "configured";
+  }
 
   const connection = new DerivConnection(config.derivWsEndpoint);
   const store = new CandleStore();
@@ -319,6 +322,7 @@ Alpine.data("voltaApp", () => {
   async function deliverNotification(signal) {
     const result = await notifyTelegram(config.notificationEndpoint, signal);
     const status = result.ok ? "sent" : "failed";
+    state.telegram = result.ok ? "configured" : "error";
     updateSignalDelivery(signal.id, status);
     if (!result.ok) {
       log.warn(`telegram delivery failed for ${signal.id}: ${result.error}`);
