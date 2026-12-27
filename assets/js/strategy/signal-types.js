@@ -25,6 +25,7 @@
  * @property {boolean} durationExperimental
  * @property {SignalBlockReason | null} blockedBy
  * @property {DeliveryStatus} [deliveryStatus] Set by the notification pipeline.
+ * @property {number} [pipSize] Decimal precision hint copied from the asset.
  *
  * @typedef {Object} IndicatorSnapshot
  * @property {number} close

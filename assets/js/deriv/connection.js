@@ -197,6 +197,10 @@ export class DerivConnection {
 
   #handleClose() {
     this.#ws = null;
+    // Old subscription IDs are invalid on the new socket — discard the
+    // client-side maps so reconnect starts clean.
+    this.#subscriptions.clear();
+    this.#subscriptionHandlers.clear();
     this.#rejectAllPending(new Error("Socket closed"));
     if (this.#intentionalClose) {
       this.#setStatus("disconnected");

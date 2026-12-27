@@ -17,9 +17,10 @@ export function candleStartTime(epochSeconds, granularitySeconds) {
 /**
  * @param {number | null | undefined} lastUpdateAt epoch ms
  * @param {number} [thresholdMs]
+ * @param {number} [now] injectable for testing
  * @returns {boolean}
  */
-export function isStale(lastUpdateAt, thresholdMs = 5000) {
+export function isStale(lastUpdateAt, thresholdMs = 5000, now = Date.now()) {
   if (lastUpdateAt == null) return true;
-  return Date.now() - lastUpdateAt > thresholdMs;
+  return now - lastUpdateAt > thresholdMs;
 }

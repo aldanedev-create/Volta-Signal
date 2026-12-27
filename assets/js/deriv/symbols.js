@@ -10,15 +10,12 @@ import { buildActiveSymbolsRequest } from "./requests.js";
  * @property {string} displayName Human-readable name.
  * @property {string} market
  * @property {boolean} exchangeIsOpen
+ * @property {number | null} pipSize Decimal precision hint for prices.
  */
 
 /**
  * Request the current active symbols and normalize the response.
- *
- * The current public endpoint (api.derivws.com) returns
- * `underlying_symbol` / `underlying_symbol_name`; older payloads used
- * `symbol` / `display_name`. Both are accepted so the parser survives
- * either shape. Unknown / malformed entries are skipped.
+ * Returns pip_size when present so the UI can format prices accurately.
  *
  * @param {DerivConnection} client
  * @returns {Promise<ActiveSymbol[]>}
@@ -51,19 +48,24 @@ export async function requestActiveSymbols(client) {
 
     if (!symbol || !displayName) continue;
 
+    const pipSize =
+      typeof o.pip_size === "number" && Number.isFinite(o.pip_size)
+        ? o.pip_size
+        : null;
+
     normalized.push({
       symbol,
       displayName,
       market: typeof o.market === "string" ? o.market : "",
       exchangeIsOpen: o.exchange_is_open === 1,
+      pipSize,
     });
   }
   return normalized;
 }
 
 /**
- * Filter to the candidate list. Missing candidates are simply absent;
- * this never throws.
+ * Filter to the candidate list. Missing candidates are simply absent.
  *
  * @param {ActiveSymbol[]} symbols
  * @param {string[]} candidateSymbols

@@ -99,12 +99,15 @@
                       <div class="fw-semibold" x-text="asset.displayName"></div>
                       <small class="text-secondary vs-mono" x-text="asset.symbol"></small>
                     </td>
-                    <td class="vs-mono" x-text="formatPrice(asset.price)"></td>
+                    <td class="vs-mono" x-text="formatPrice(asset.price, asset.pipSize)"></td>
                     <td class="vs-mono" x-text="formatIndicator(asset.rsi)"></td>
                     <td class="vs-mono" :title="emaTooltipFor(asset)" x-text="emaLabelFor(asset)"></td>
                     <td class="vs-mono" x-text="formatIndicator(asset.atr)"></td>
                     <td>
                       <span class="badge" :class="signalBadgeClass(asset.signal)" x-text="asset.signal"></span>
+                      <template x-if="asset.error">
+                        <span class="badge text-bg-warning ms-1" :title="asset.error">!</span>
+                      </template>
                     </td>
                   </tr>
                 </template>
@@ -146,9 +149,9 @@
                   <dt class="col-6">Suggested expiry</dt>
                   <dd class="col-6 vs-mono" x-text="formatDuration(currentSignal)"></dd>
                   <dt class="col-6">Candle close</dt>
-                  <dd class="col-6 vs-mono" x-text="formatTime(currentSignal.candleTime)"></dd>
+                  <dd class="col-6 vs-mono" x-text="formatCandleClose(currentSignal)"></dd>
                   <dt class="col-6">Close</dt>
-                  <dd class="col-6 vs-mono" x-text="formatPrice(currentSignal.close)"></dd>
+                  <dd class="col-6 vs-mono" x-text="formatPrice(currentSignal.close, currentSignal.pipSize)"></dd>
                   <dt class="col-6">RSI</dt>
                   <dd class="col-6 vs-mono" x-text="formatIndicator(currentSignal.rsi)"></dd>
                   <dt class="col-6">EMA fast</dt>
@@ -189,7 +192,7 @@
               <table class="table table-sm mb-0 vs-table">
                 <thead>
                   <tr>
-                    <th scope="col">Time</th>
+                    <th scope="col">Close time</th>
                     <th scope="col">Asset</th>
                     <th scope="col">Dir</th>
                     <th scope="col">Dur</th>
@@ -199,7 +202,7 @@
                 <tbody>
                   <template x-for="s in recentHistory" :key="s.id">
                     <tr>
-                      <td class="vs-mono small" x-text="formatTime(s.candleTime)"></td>
+                      <td class="vs-mono small" x-text="formatCandleClose(s)"></td>
                       <td x-text="s.displayName"></td>
                       <td>
                         <span class="badge" :class="signalBadgeClass(s.direction)" x-text="s.direction"></span>

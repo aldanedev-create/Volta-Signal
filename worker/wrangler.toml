@@ -1,0 +1,9 @@
+name = "volta-signal-notifier"
+main = "src/index.js"
+compatibility_date = "2024-12-01"
+
+account_id = "69201910d4d9eed62bef522af2ae4597"
+
+[vars]
+# Non-secret config. Change this to your GitHub Pages origin when you deploy.
+ALLOWED_ORIGIN = "https://animated-carnival-4qjqggx65r95h4w6-8000.app.github.dev"

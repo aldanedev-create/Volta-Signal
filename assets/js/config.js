@@ -53,7 +53,7 @@ export function createConfig() {
     cooldownSeconds: 60,
     staleDataThresholdMs: 5000,
     candidateSymbols: ["R_10", "R_25", "R_50", "R_75", "R_100", "1HZ100V"],
-    notificationEndpoint: "",
-    telegramEnabled: false,
+    notificationEndpoint: "https://volta-signal-notifier.adminalchicken.workers.dev/signal",
+    telegramEnabled: true,
   };
 }

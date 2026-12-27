@@ -290,3 +290,48 @@ test("SignalTracker + evaluateSignal: second evaluation of same candle is blocke
   assert.equal(second.direction, "WAIT");
   assert.equal(second.blockedBy, "duplicate");
 });
+
+// ---- Item 1: clock boundary — server time supplied by caller ----
+
+test("evaluateSignal fires at exact candle close time", () => {
+  const candles = riseCandles();
+  const lastTime = candles[candles.length - 1].time;
+  const result = evaluateSignal({
+    candles,
+    config,
+    context: { ...ctxBase, now: (lastTime + 60) * 1000 },
+  });
+  assert.equal(result.direction, "RISE");
+});
+
+test("evaluateSignal returns WAIT 1ms before candle close", () => {
+  const candles = riseCandles();
+  const lastTime = candles[candles.length - 1].time;
+  const result = evaluateSignal({
+    candles,
+    config,
+    context: { ...ctxBase, now: (lastTime + 60) * 1000 - 1 },
+  });
+  assert.equal(result.direction, "WAIT");
+  assert.match(result.reasons[0], /not yet closed/);
+});
+
+test("evaluateSignal fires regardless of device clock when caller supplies server time", () => {
+  // Simulate a device clock 30 s slow: Date.now() would be far behind
+  // the server timestamp. The caller passes the server epoch from the
+  // tick as `now` and `lastUpdateAt`, so the closure check and stale
+  // check both pass.
+  const candles = riseCandles();
+  const lastTime = candles[candles.length - 1].time;
+  const serverNow = (lastTime + 60) * 1000;
+  const result = evaluateSignal({
+    candles,
+    config,
+    context: {
+      ...ctxBase,
+      now: serverNow,
+      lastUpdateAt: serverNow,
+    },
+  });
+  assert.equal(result.direction, "RISE");
+});
