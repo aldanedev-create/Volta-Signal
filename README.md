@@ -8,6 +8,26 @@ A single-page, browser-based Deriv market-monitoring application that calculates
 
 ---
 
+## Demo
+
+_Recorded with simulated market data and a mocked Telegram Worker. Signals shown are not real results._
+
+![Volta Signal dashboard with live monitoring](docs/media/volta-dashboard.gif)
+
+### Switching charts
+
+![Switching the chart between assets](docs/media/volta-charts.gif)
+
+### Signals and history
+
+![Signal detail and signal history](docs/media/volta-signals.gif)
+
+### Mobile
+
+<img src="docs/media/volta-mobile.gif" alt="Volta Signal on a phone screen" width="330">
+
+---
+
 ## What's built
 
 | Area | Status |
@@ -294,6 +314,7 @@ volta-signal/
 │   └── fixtures/        synthetic-1m.json, *-1m.json
 │
 └── docs/
+    ├── media/                              README demo GIFs
     ├── 01-product-design.md
     ├── 02-architecture.md
     ├── 03-file-structure.md
