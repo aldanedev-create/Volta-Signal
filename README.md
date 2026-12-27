@@ -2,6 +2,9 @@
 
 A single-page, browser-based Deriv market-monitoring application that calculates RSI, EMA, and ATR on completed 1-minute candles and delivers qualified Rise/Fall signals to a private Telegram chat through a Cloudflare Worker.
 
+[Launch Volta Signal Live App](https://aldanedev-create.github.io/Volta-Signal/)
+
+
 **V1 is complete. It is a signal assistant — not an auto-trader.** It does not place trades, read account state, or predict outcomes.
 
 > **Strategy status: no demonstrable edge.** A 6-symbol, 2,757-signal backtest lands in the 48%–52% coin-flip range. See [Backtest results](#backtest-results) before relying on any signal.
